@@ -1,6 +1,6 @@
 {
-  "name": "CBT 국가기술자격 학습관",
-  "short_name": "CBT 학습관",
+  "name": "Field Engineer 자격증 학습관",
+  "short_name": "FE 학습관",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",

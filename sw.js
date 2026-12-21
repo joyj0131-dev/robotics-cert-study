@@ -1,4 +1,4 @@
-const CACHE = "cbt-study-shell-v2";
+const CACHE = "cbt-study-shell-v3";
 const SHELL = ["./","./index.html","./styles.css","./app.js","./manifest.webmanifest","./icon-192.png","./icon-512.png","./data/catalog.json"];
 self.addEventListener("install",event=>event.waitUntil((async()=>{
   const cache=await caches.open(CACHE);
