@@ -1,12 +1,27 @@
-const CACHE = "cbt-study-shell-v3";
+const CACHE = "cbt-study-shell-v4";
 const SHELL = ["./","./index.html","./styles.css","./app.js","./manifest.webmanifest","./icon-192.png","./icon-512.png","./data/catalog.json"];
+async function cacheFigure(cache, path) {
+  if(await cache.match(path))return;
+  for(let attempt=0;attempt<3;attempt++){
+    try {
+      await cache.add(path);
+      return;
+    } catch(error) {
+      if(attempt===2)console.warn("도해 캐시 대기",path,error);
+    }
+  }
+}
 self.addEventListener("install",event=>event.waitUntil((async()=>{
   const cache=await caches.open(CACHE);
   await cache.addAll(SHELL);
   const response=await cache.match("./data/catalog.json");
   const catalog=await response.json();
   const figures=[...new Set(catalog.exams.flatMap(exam=>exam.lessons.flatMap(lesson=>(lesson.visuals||[]).map(figure=>figure.src))))];
-  if(figures.length)await cache.addAll(figures);
+  // Limit simultaneous requests. The shell remains usable if a figure's
+  // connection fails, and the fetch handler will cache it when opened online.
+  for(let offset=0;offset<figures.length;offset+=8){
+    await Promise.all(figures.slice(offset,offset+8).map(path=>cacheFigure(cache,path)));
+  }
   await self.skipWaiting();
 })()));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("cbt-study-shell-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
