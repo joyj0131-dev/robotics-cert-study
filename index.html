@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#172b37">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>CBT 학습관</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#home" aria-label="CBT 학습관 홈"><span class="brand-mark">C<span>.</span></span><span><strong>CBT 학습관</strong><small>국가기술자격 · 2027</small></span></a>
+      <div class="side-label">학습 종목</div>
+      <div class="course-nav" id="course-nav"></div>
+      <div class="side-label nav-label">학습 메뉴</div>
+      <nav class="main-nav" aria-label="학습 메뉴" id="desktop-nav"></nav>
+      <div class="sidebar-footer"><span class="status-dot"></span><span id="connection">기기 내 학습 기록</span></div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <div><div class="breadcrumb">학습관 <span> / </span><span id="breadcrumb">홈</span></div><select id="mobile-course" aria-label="학습 종목"></select></div>
+        <div class="top-actions"><span class="year-tag">2027 필기</span><button class="icon-button" id="theme-toggle" aria-label="다크 모드 전환" title="화면 테마">☼</button><button class="profile-button" data-action="navigate" data-page="settings" title="설정" aria-label="설정">학</button></div>
+      </header>
+      <main id="main" tabindex="-1" aria-live="polite"><div class="loading">학습 자료를 불러오는 중입니다.</div></main>
+      <footer class="footer">개인 학습용 · 공식 출제기준 기반 자체 제작 자료</footer>
+    </div>
+  </div>
+  <nav class="mobile-nav" aria-label="모바일 학습 메뉴" id="mobile-nav"></nav>
+  <div id="toast" role="status" class="toast" hidden></div>
+  <input hidden type="file" accept="application/json,.json" id="import-file">
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
